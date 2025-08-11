@@ -1,0 +1,6 @@
+# Example configuration for dev environment
+# Copy this file to terraform.tfvars and customize as needed
+
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+vm_size            = "Standard_B1s"
+admin_username     = "azureuser"

@@ -1,0 +1,50 @@
+name: Generate Documentation
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'modules/**/*.tf'
+      - 'environments/**/*.tf'
+  workflow_dispatch:
+
+jobs:
+  docs:
+    name: Generate Terraform Documentation
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4.2.2
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }} 
+        
+    - name: Render terraform docs for module
+      uses: terraform-docs/gh-actions@v1.4.1
+      with:
+        working-dir: modules/azure-vnet
+        output-file: README.md
+        output-method: inject
+        git-push: "true"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Render terraform docs for dev environment
+      uses: terraform-docs/gh-actions@v1.4.1
+      with:
+        working-dir: environments/dev
+        output-file: README.md
+        output-method: inject
+        git-push: "true"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Render terraform docs for prod environment
+      uses: terraform-docs/gh-actions@v1.4.1
+      with:
+        working-dir: environments/prod
+        output-file: README.md
+        output-method: inject
+        git-push: "true"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

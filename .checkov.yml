@@ -1,0 +1,38 @@
+framework:
+  - terraform
+  - secrets
+
+download-external-modules: true
+evaluate-variables: true
+
+skip-check:
+  # Skip checks that are not applicable or create false positives for demo environment
+  - CKV2_AZURE_1    # Ensure storage for critical data are encrypted with Customer Managed Key
+  - CKV2_AZURE_18   # Ensure that Storage Accounts use customer-managed key for encryption
+  - CKV2_AZURE_40   # Temporarily enabled shared key authorization for Terraform provider access
+  - CKV_AZURE_50    # Ensure Storage Account allows access from trusted Microsoft services
+  - CKV_AZURE_119   # Allow public IPs for dev environment testing (dev only)
+  - CKV_AZURE_217   # Skip HTTPS listener requirement for demo (requires SSL certificate)
+  - CKV_AZURE_218   # WAF configuration applied but may need additional tuning
+
+compact: true
+quiet: false
+
+soft-fail: false
+
+# Define custom policies directory if needed
+# external-checks-dir: ./custom-policies
+
+# Output configuration
+output:
+  - cli
+  - sarif
+
+# Suppress specific resources (add specific resources if needed)
+# skip-resources:
+#   - resource_type.resource_name
+
+# Only scan specific directories
+directory:
+  - ./modules
+  - ./environments

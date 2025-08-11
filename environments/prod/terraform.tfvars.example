@@ -1,0 +1,7 @@
+# Example configuration for prod environment
+# Copy this file to terraform.tfvars and customize as needed
+
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+vm_size            = "Standard_D2s_v3"
+vm_count           = 2
+admin_username     = "azureuser"
